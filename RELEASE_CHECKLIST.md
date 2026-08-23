@@ -4,7 +4,7 @@
 
 - Repository: https://github.com/ivanco-bluebeeweb-com/oracle-hcm-connector
 - Branch: `main`
-- Latest pushed commit: `ebe09aa` — `chore: ignore generated Python bytecode`
+- Latest pushed commit: `66b9535` — `docs: add Oracle HCM release checklist`
 - App implementation commit: `bb57936` — `feat: add Oracle HCM connector`
 
 ## Validation already completed
