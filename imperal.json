@@ -1,0 +1,3180 @@
+{
+  "manifest_schema_version": 3,
+  "sdk_version": "5.11.0",
+  "app_id": "oracle-hcm-connector",
+  "version": "0.1.0",
+  "name": "Oracle HCM",
+  "description": "Connect your own Oracle Fusion Cloud HCM tenant to manage authorized workforce records, assignments, workforce structures and selected HR resources, with read-only workforce health reports.",
+  "icon": "icon.svg",
+  "actions_explicit": true,
+  "system": false,
+  "capabilities": [
+    "oracle_hcm:read",
+    "oracle_hcm:write"
+  ],
+  "tools": [
+    {
+      "name": "connect_oracle_hcm",
+      "description": "Connect an Oracle Fusion Cloud HCM tenant via Basic credentials or a ready-issued bearer token, after verifying worker access.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.provider.connected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "base_url": {
+            "description": "HTTPS Oracle Fusion tenant URL, e.g. https://example.fa.us2.oraclecloud.com.",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "auth_mode": {
+            "default": "basic",
+            "description": "Authentication mode: basic or bearer.",
+            "title": "Auth Mode",
+            "type": "string"
+          },
+          "username": {
+            "default": "",
+            "description": "Oracle integration username for Basic authentication.",
+            "title": "Username",
+            "type": "string"
+          },
+          "password": {
+            "default": "",
+            "description": "Oracle integration password for Basic authentication.",
+            "title": "Password",
+            "type": "string"
+          },
+          "bearer_token": {
+            "default": "",
+            "description": "Ready-issued OAuth 2.0 bearer token when auth_mode is bearer.",
+            "title": "Bearer Token",
+            "type": "string"
+          },
+          "label": {
+            "default": "",
+            "description": "Optional friendly connection name, e.g. Production HR.",
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "base_url"
+        ],
+        "title": "ConnectOracleHCMParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "auth_mode": {
+            "default": "",
+            "title": "Auth Mode",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.connected",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "disconnect_oracle_hcm",
+      "description": "Disconnect an Oracle HCM tenant: removes its saved credentials only; nothing is changed in Oracle.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.provider.disconnected"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ConnectionIdParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "connected": {
+            "default": false,
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "base_url": {
+            "default": "",
+            "title": "Base Url",
+            "type": "string"
+          },
+          "auth_mode": {
+            "default": "",
+            "title": "Auth Mode",
+            "type": "string"
+          }
+        },
+        "title": "ProviderConnection",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.disconnected",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "list_connections",
+      "description": "List connected Oracle HCM tenants without exposing credentials or tokens.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.connections.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "list_workers",
+      "description": "List workers from Oracle HCM with bounded pagination and optional Oracle REST filtering.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "name_or_number": {
+            "default": "",
+            "description": "Optional worker search text; combined with q only when q is empty.",
+            "title": "Name Or Number",
+            "type": "string"
+          }
+        },
+        "title": "WorkerListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.workers.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "get_worker",
+      "description": "Read one Oracle HCM worker by unique id.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "resource_id": {
+            "description": "Oracle HCM resource identifier.",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated field projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Optional effective date as YYYY-MM-DD for effective-dated resources.",
+            "title": "Effective Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id"
+        ],
+        "title": "GetParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.worker.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "create_worker",
+      "description": "Create an Oracle HCM worker using caller-supplied, tenant-authorized Worker fields and explicit effective-date context.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.worker.created"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Oracle Workers payload using fields authorized/configured in this tenant.",
+            "title": "Fields",
+            "type": "object"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Effective date YYYY-MM-DD where Oracle requires it.",
+            "title": "Effective Date",
+            "type": "string"
+          }
+        },
+        "title": "CreateWorkerParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.worker.created",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "update_worker",
+      "description": "Update selected Oracle HCM worker fields. Effective-date context is explicit; omitted fields are unchanged.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.worker.updated"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "resource_id": {
+            "description": "Oracle HCM resource identifier.",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Only Worker fields to change, using Oracle's tenant-specific payload schema.",
+            "title": "Fields",
+            "type": "object"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Optional effective date as YYYY-MM-DD for effective-dated resources.",
+            "title": "Effective Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id"
+        ],
+        "title": "UpdateWorkerParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.worker.updated",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "list_worker_child_records",
+      "description": "List an allowed child collection for a worker: relationships, assignments, names, emails, phones or addresses.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "worker_id": {
+            "description": "Worker unique id.",
+            "title": "Worker Id",
+            "type": "string"
+          },
+          "child_resource": {
+            "description": "Allowed child collection: workRelationships, assignments, names, emails, phones or addresses.",
+            "title": "Child Resource",
+            "type": "string"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Optional effective date YYYY-MM-DD.",
+            "title": "Effective Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "worker_id",
+          "child_resource"
+        ],
+        "title": "WorkerChildListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.worker_child.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "list_hcm_resource",
+      "description": "List an enabled Oracle HCM workforce or talent collection from the approved resource catalogue.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "resource": {
+            "description": "Allowed Oracle HCM collection name, e.g. departments or locations.",
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "title": "ResourceListParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.resource.listed",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "get_hcm_resource",
+      "description": "Read one record from an approved Oracle HCM workforce or talent resource.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "resource_id": {
+            "description": "Oracle HCM resource identifier.",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated field projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Optional effective date as YYYY-MM-DD for effective-dated resources.",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "resource": {
+            "description": "Allowed Oracle HCM collection name.",
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id",
+          "resource"
+        ],
+        "title": "ResourceGetParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.resource.loaded",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "create_hcm_resource",
+      "description": "Create a record in a write-enabled, approved Oracle HCM workforce structure collection.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.resource.created"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "resource": {
+            "description": "Allowed write-enabled Oracle HCM collection name.",
+            "title": "Resource",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Oracle payload with tenant-authorized fields.",
+            "title": "Fields",
+            "type": "object"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Effective date YYYY-MM-DD where Oracle requires it.",
+            "title": "Effective Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "title": "ResourceCreateParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.resource.created",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "update_hcm_resource",
+      "description": "Update selected fields of an approved Oracle HCM workforce-structure record.",
+      "action_type": "write",
+      "chain_callable": true,
+      "effects": [
+        "oracle_hcm.resource.updated"
+      ],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "resource_id": {
+            "description": "Oracle HCM resource identifier.",
+            "title": "Resource Id",
+            "type": "string"
+          },
+          "fields": {
+            "additionalProperties": true,
+            "description": "Only fields to change using Oracle's resource payload schema.",
+            "title": "Fields",
+            "type": "object"
+          },
+          "effective_date": {
+            "default": "",
+            "description": "Optional effective date as YYYY-MM-DD for effective-dated resources.",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "resource": {
+            "description": "Allowed Oracle HCM collection name.",
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_id",
+          "resource"
+        ],
+        "title": "ResourceUpdateParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          }
+        },
+        "title": "GenericRecord",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.resource.updated",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "get_workforce_snapshot",
+      "description": "Build a read-only workforce snapshot grouped by returned department, location and job values.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "max_workers": {
+            "default": 200,
+            "description": "Maximum visible workers to scan for this read-only snapshot.",
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Workers",
+            "type": "integer"
+          }
+        },
+        "title": "WorkforceSnapshotParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "WorkforceGroup": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "count": {
+                "default": 0,
+                "title": "Count",
+                "type": "integer"
+              }
+            },
+            "title": "WorkforceGroup",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "default": "workforce_snapshot",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Workforce snapshot",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "scanned_workers": {
+            "default": 0,
+            "title": "Scanned Workers",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "departments": {
+            "items": {
+              "$ref": "#/$defs/WorkforceGroup"
+            },
+            "title": "Departments",
+            "type": "array"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/$defs/WorkforceGroup"
+            },
+            "title": "Locations",
+            "type": "array"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/$defs/WorkforceGroup"
+            },
+            "title": "Jobs",
+            "type": "array"
+          }
+        },
+        "title": "WorkforceSnapshot",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.workforce.snapshot",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "find_workforce_data_gaps",
+      "description": "Find missing values in explicitly requested non-sensitive worker fields; this does not modify HR data.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "fields_to_check": {
+            "description": "Non-sensitive fields to scan for missing values.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Fields To Check",
+            "type": "array"
+          },
+          "max_workers": {
+            "default": 200,
+            "description": "Maximum visible workers to scan.",
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Workers",
+            "type": "integer"
+          }
+        },
+        "title": "DataGapReportParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "DataGapFinding": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "worker_id": {
+                "default": "",
+                "title": "Worker Id",
+                "type": "string"
+              },
+              "missing_fields": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Missing Fields",
+                "type": "array"
+              }
+            },
+            "title": "DataGapFinding",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "default": "data_gap_report",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Workforce data-gap report",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "scanned_workers": {
+            "default": 0,
+            "title": "Scanned Workers",
+            "type": "integer"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/DataGapFinding"
+            },
+            "title": "Findings",
+            "type": "array"
+          }
+        },
+        "title": "DataGapReport",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.workforce.gaps_found",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "get_manager_span_of_control",
+      "description": "Calculate direct-report counts from caller-visible worker manager fields; read-only and limited to returned records.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "max_workers": {
+            "default": 500,
+            "description": "Maximum visible workers to scan.",
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Workers",
+            "type": "integer"
+          }
+        },
+        "title": "SpanOfControlParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.workforce.span_of_control",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "get_upcoming_effective_changes",
+      "description": "List caller-visible worker records with an explicit future effective date within a chosen horizon; read-only.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum rows to return (1-200).",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Oracle REST collection offset.",
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "q": {
+            "default": "",
+            "description": "Optional Oracle REST q filter expression.",
+            "title": "Q",
+            "type": "string"
+          },
+          "fields": {
+            "default": "",
+            "description": "Optional comma-separated Oracle fields projection.",
+            "title": "Fields",
+            "type": "string"
+          },
+          "only_data": {
+            "default": false,
+            "description": "Ask Oracle to omit navigation links where supported.",
+            "title": "Only Data",
+            "type": "boolean"
+          },
+          "days_ahead": {
+            "default": 30,
+            "description": "Look ahead this many calendar days for caller-visible effective-dated worker records.",
+            "maximum": 365,
+            "minimum": 1,
+            "title": "Days Ahead",
+            "type": "integer"
+          },
+          "max_workers": {
+            "default": 200,
+            "description": "Maximum visible workers to scan.",
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Workers",
+            "type": "integer"
+          }
+        },
+        "title": "UpcomingEffectiveChangesParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "$defs": {
+          "GenericRecord": {
+            "properties": {
+              "id": {
+                "default": "",
+                "title": "Id",
+                "type": "string"
+              },
+              "title": {
+                "default": "",
+                "title": "Title",
+                "type": "string"
+              },
+              "kind": {
+                "default": "",
+                "title": "Kind",
+                "type": "string"
+              },
+              "subtitle": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Subtitle"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              },
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Url"
+              },
+              "detail": {
+                "default": "",
+                "title": "Detail",
+                "type": "string"
+              },
+              "data": {
+                "additionalProperties": true,
+                "title": "Data",
+                "type": "object"
+              }
+            },
+            "title": "GenericRecord",
+            "type": "object",
+            "x-sdl": "entity"
+          }
+        },
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "records": {
+            "items": {
+              "$ref": "#/$defs/GenericRecord"
+            },
+            "title": "Records",
+            "type": "array"
+          },
+          "count": {
+            "default": 0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "has_more": {
+            "default": false,
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "offset": {
+            "default": 0,
+            "title": "Offset",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "GenericRecordList",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.workforce.upcoming_effective_changes",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    },
+    {
+      "name": "audit_oracle_hcm_connection",
+      "description": "Run a read-only connection and resource-availability audit for an Oracle HCM tenant.",
+      "action_type": "read",
+      "chain_callable": true,
+      "effects": [],
+      "id_projection": "",
+      "params_schema": {
+        "properties": {
+          "connection_id": {
+            "default": "",
+            "description": "Connection id from list_connections; empty selects the first connection.",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "title": "ConnectionIdParams",
+        "type": "object"
+      },
+      "return_schema": {
+        "properties": {
+          "id": {
+            "default": "oracle_hcm_audit",
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "default": "Oracle HCM connection audit",
+            "title": "Title",
+            "type": "string"
+          },
+          "kind": {
+            "default": "",
+            "title": "Kind",
+            "type": "string"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Subtitle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "healthy": {
+            "default": false,
+            "title": "Healthy",
+            "type": "boolean"
+          },
+          "detail": {
+            "default": "",
+            "title": "Detail",
+            "type": "string"
+          },
+          "visible_resources": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Visible Resources",
+            "type": "array"
+          }
+        },
+        "title": "OracleHCMAudit",
+        "type": "object",
+        "x-sdl": "entity"
+      },
+      "event": "oracle-hcm-connector.connection.audited",
+      "background": false,
+      "long_running": false,
+      "scopes": [],
+      "owner_chat_tool": "oracle_hcm"
+    }
+  ],
+  "signals": [],
+  "schedules": [],
+  "required_scopes": [],
+  "icon_size_bytes": 356,
+  "lifecycle": {
+    "health_check": {
+      "interval_sec": 60
+    }
+  },
+  "secrets": [
+    {
+      "name": "oracle_hcm_connections",
+      "description": "Vault-encrypted JSON array of Oracle HCM connections and credentials. Managed by connect_oracle_hcm and disconnect_oracle_hcm.",
+      "required": false,
+      "write_mode": "both",
+      "max_bytes": 65536,
+      "scope": "user",
+      "rotation_hint_days": 90
+    }
+  ],
+  "panels": [
+    {
+      "panel_id": "secrets",
+      "slot": "right",
+      "title": "Secrets",
+      "tree": {},
+      "icon": "KeyRound",
+      "refresh": "manual",
+      "center_overlay": false
+    },
+    {
+      "panel_id": "oracle_hcm_sidebar",
+      "slot": "left",
+      "title": "Oracle HCM",
+      "tree": {},
+      "icon": "👥",
+      "refresh": "manual",
+      "center_overlay": false,
+      "default_width": 320,
+      "min_width": 260,
+      "max_width": 420
+    },
+    {
+      "panel_id": "oracle_hcm_connect_help",
+      "slot": "center",
+      "title": "How to connect Oracle HCM",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "oracle_hcm_home",
+      "slot": "center",
+      "title": "Oracle HCM",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": true
+    },
+    {
+      "panel_id": "oracle_hcm_settings",
+      "slot": "center",
+      "title": "Oracle HCM settings",
+      "tree": {},
+      "icon": "",
+      "refresh": "manual",
+      "center_overlay": false
+    }
+  ]
+}

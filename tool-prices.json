@@ -1,0 +1,19 @@
+{
+  "connect_oracle_hcm": 0,
+  "disconnect_oracle_hcm": 0,
+  "list_connections": 0,
+  "list_workers": 8,
+  "get_worker": 8,
+  "create_worker": 16,
+  "update_worker": 16,
+  "list_worker_child_records": 8,
+  "list_hcm_resource": 8,
+  "get_hcm_resource": 8,
+  "create_hcm_resource": 16,
+  "update_hcm_resource": 16,
+  "get_workforce_snapshot": 20,
+  "find_workforce_data_gaps": 20,
+  "get_manager_span_of_control": 20,
+  "get_upcoming_effective_changes": 20,
+  "audit_oracle_hcm_connection": 20
+}
