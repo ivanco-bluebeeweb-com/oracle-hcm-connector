@@ -4,7 +4,7 @@
 
 - Repository: https://github.com/ivanco-bluebeeweb-com/oracle-hcm-connector
 - Branch: `main`
-- Latest pushed commit: `812552e` — `docs: record pushed Oracle HCM release revision`
+- Release rule: deploy only the current pushed `main` revision; verify the local and remote SHA match before every Imperal action.
 - App implementation commit: `bb57936` — `feat: add Oracle HCM connector`
 
 ## Validation already completed
