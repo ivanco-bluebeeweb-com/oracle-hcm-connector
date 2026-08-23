@@ -30,6 +30,13 @@
 - Workforce quality reports are read-only, bounded and omit sensitive field scans by default.
 - Worker/structure writes remain explicit actions. Effective-dated context is an explicit parameter and is not invented silently.
 
+### Release-source verification
+
+- GitHub repository: `https://github.com/ivanco-bluebeeweb-com/oracle-hcm-connector`.
+- Visibility: public.
+- Before deployment, local `main` and `origin/main` were verified to point to the same commit: `c3ccbbb`.
+- The Imperal deploy sequence must use this pushed public source, then apply committed pricing before Marketplace review.
+
 ### Outstanding external verification
 
 A real Oracle Fusion HCM sandbox or production tenant is not connected locally. The following must be run against an authorized Oracle tenant before Marketplace submission:
