@@ -82,6 +82,11 @@ async def oracle_hcm_sidebar(ctx, **kwargs) -> ui.UINode:
     ]
     if connections:
         children += [ui.Text("Connected tenants", variant="subtitle"), _connection_rows(connections), ui.Divider()]
+        children += [
+            ui.Button("View workforce snapshot", variant="primary", size="sm", full_width=True,
+                      icon="Users", on_click=ui.Call("__panel__oracle_hcm_home")),
+            ui.Divider(),
+        ]
     children += [_connect_form(), ui.Divider(), _settings_button()]
     return ui.Stack(direction="v", gap=4, align="stretch", children=children)
 
@@ -104,4 +109,39 @@ async def oracle_hcm_connect_help(ctx, **kwargs) -> ui.UINode:
 
 @ext.panel("oracle_hcm_home", slot="center", title="Oracle HCM", center_overlay=True)
 async def oracle_hcm_home(ctx, **kwargs) -> ui.UINode:
-    return ui.Empty(message="Nothing to show here — use the sidebar to connect an Oracle HCM tenant or run a workforce action.", icon="👈")
+    """Post-connect main screen: a workforce snapshot (by department/
+    location/job) plus a connection capability audit -- gives a real
+    operational picture instead of the previous empty placeholder."""
+    connections = await h._load_connections(ctx)
+    if not connections:
+        return ui.Empty(message="Connect an Oracle HCM tenant from the sidebar to see it here.", icon="👈")
+
+    from schemas import WorkforceSnapshotParams, ConnectionIdParams
+    conn_id = connections[0].get("id", "")
+    body: list[ui.UINode] = [ui.Text("Workforce snapshot", variant="subtitle")]
+    snap_result = await h.get_workforce_snapshot(ctx, WorkforceSnapshotParams(connection_id=conn_id))
+    if snap_result.success and snap_result.data:
+        s = snap_result.data
+        body.append(ui.Stats(children=[
+            ui.Stat(label="Scanned workers", value=str(s.scanned_workers)),
+        ]))
+        for label, groups in (("By department", s.departments), ("By location", s.locations), ("By job", s.jobs)):
+            if groups:
+                body.append(ui.Text(label, variant="caption"))
+                body.append(ui.KeyValue(columns=2, items=[
+                    {"key": g.title or g.id, "value": str(g.count)} for g in groups[:8]
+                ]))
+        if s.has_more:
+            body.append(ui.Text("More workers exist beyond this scan window.", variant="caption"))
+    else:
+        body.append(ui.Text("Could not load a workforce snapshot.", variant="caption"))
+
+    body.append(ui.Divider())
+    body.append(ui.Text("Connection audit", variant="subtitle"))
+    audit_result = await h.audit_oracle_hcm_connection(ctx, ConnectionIdParams(connection_id=conn_id))
+    if audit_result.success and audit_result.data:
+        body.append(ui.Text(str(audit_result.data), variant="caption"))
+    else:
+        body.append(ui.Text("Could not run the connection audit.", variant="caption"))
+
+    return ui.Stack(direction="v", gap=3, align="stretch", children=body)
