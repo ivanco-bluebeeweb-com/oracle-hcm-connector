@@ -14,8 +14,7 @@ import handlers as h
 
 def _settings_button() -> ui.UINode:
     return ui.Button(
-        "App settings", variant="secondary", size="sm", full_width=True,
-        on_click=ui.Call("__panel__oracle_hcm_settings"),
+        "App settings", variant="secondary", size="sm", on_click=ui.Call("__panel__oracle_hcm_settings"),
     )
 
 
@@ -83,8 +82,7 @@ async def oracle_hcm_sidebar(ctx, **kwargs) -> ui.UINode:
     if connections:
         children += [ui.Text("Connected tenants", variant="subtitle"), _connection_rows(connections), ui.Divider()]
         children += [
-            ui.Button("View workforce snapshot", variant="primary", size="sm", full_width=True,
-                      icon="Users", on_click=ui.Call("__panel__oracle_hcm_home")),
+            ui.Button("View workforce snapshot", variant="primary", size="sm", icon="Users", on_click=ui.Call("__panel__oracle_hcm_home")),
             ui.Divider(),
         ]
     children += [_connect_form(), ui.Divider(), _settings_button()]

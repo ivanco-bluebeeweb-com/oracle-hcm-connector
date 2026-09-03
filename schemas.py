@@ -110,6 +110,8 @@ class GenericRecord(sdl.Entity):
 
 
 class GenericRecordList(sdl.Entity):
+    id: str = ""
+    title: str = ""
     records: list[GenericRecord] = Field(default_factory=list)
     count: int = 0
     has_more: bool = False
